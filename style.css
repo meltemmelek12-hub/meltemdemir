@@ -1,9 +1,13 @@
 :root {
-    --primary-color: #6a11cb;
-    --secondary-color: #2575fc;
-    --text-color: #ffffff;
-    --glass-bg: rgba(255, 255, 255, 0.1);
-    --glass-border: rgba(255, 255, 255, 0.2);
+    --primary-color: #3b82f6;
+    /* Soft Blue */
+    --secondary-color: #10b981;
+    /* Calm Teal */
+    --text-color: #f1f5f9;
+    /* Soft White/Slate 100 */
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    /* Adapted for darker background */
+    --glass-border: rgba(255, 255, 255, 0.1);
     --font-main: 'Outfit', sans-serif;
 }
 
@@ -15,9 +19,10 @@
 
 body {
     font-family: var(--font-main);
-    background: #0f0c29;
+    background: #0f172a;
+    /* Slate 900 */
     /* fallback */
-    background: linear-gradient(to right, #24243e, #302b63, #0f0c29);
+    background: linear-gradient(to right, #0f172a, #1e293b, #0f172a);
     min-height: 100vh;
     color: var(--text-color);
     display: flex;
@@ -67,7 +72,8 @@ body {
 .shape-3 {
     width: 200px;
     height: 200px;
-    background: #ff00cc;
+    background: #6366f1;
+    /* Soft Indigo */
     top: 40%;
     left: 40%;
     animation-delay: -6s;
@@ -94,8 +100,8 @@ body {
     -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-radius: 24px;
-    padding: 40px;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 60px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
     animation: fadeIn 1s ease-out;
 }
 
@@ -140,6 +146,8 @@ nav a {
     font-weight: 400;
     opacity: 0.8;
     transition: opacity 0.3s;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
 }
 
 nav a:hover {
@@ -161,7 +169,8 @@ nav a:hover {
 
 .greeting {
     font-size: 1.2rem;
-    color: #a8c0ff;
+    color: #94a3b8;
+    /* Slate 400 */
     display: block;
     margin-bottom: 10px;
 }
@@ -170,7 +179,7 @@ h1 {
     font-size: 4rem;
     line-height: 1.1;
     margin-bottom: 15px;
-    background: linear-gradient(to right, #fff, #a8c0ff);
+    background: linear-gradient(to right, #f8fafc, #94a3b8);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -324,7 +333,8 @@ h2::after {
 .email-link {
     display: inline-block;
     margin-top: 15px;
-    color: #a8c0ff;
+    color: #60a5fa;
+    /* Blue 400 */
     font-size: 1.2rem;
     text-decoration: none;
     font-weight: 600;
@@ -361,8 +371,19 @@ footer {
     }
 
     nav ul {
-        display: none;
-        /* Simple hiding for now, can be improved to hamburger if needed */
+        gap: 15px;
+        /* Reduce gap on mobile */
+        flex-wrap: wrap;
+        /* Allow wrapping */
+        justify-content: center;
+    }
+
+    .blog-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        margin-top: 40px;
     }
 
     .profile-container {
@@ -370,4 +391,346 @@ footer {
         height: 150px;
         margin: 0 auto;
     }
+}
+
+/* --- BLOG LAYOUT STYLES --- */
+
+.blog-container {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 60px;
+    align-items: flex-start;
+}
+
+.blog-content {
+    flex: 2;
+}
+
+.sidebar {
+    flex: 1;
+    position: sticky;
+    top: 20px;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: var(--secondary-color);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* Blog Cards */
+.blog-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid transparent;
+    transition: transform 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.blog-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--glass-border);
+}
+
+.category-tag {
+    display: inline-block;
+    background: var(--primary-color);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.blog-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.blog-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.blog-card h3 a {
+    text-decoration: none;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.blog-card h3 a:hover {
+    color: var(--secondary-color);
+}
+
+.excerpt {
+    opacity: 0.8;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.meta {
+    font-size: 0.9rem;
+    opacity: 0.6;
+    display: flex;
+    gap: 15px;
+}
+
+/* Sidebar Widgets */
+.widget {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 16px;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.widget h3 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: #a8c0ff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 8px;
+}
+
+.categories-widget ul {
+    list-style: none;
+}
+
+.categories-widget li {
+    margin-bottom: 10px;
+}
+
+.categories-widget a {
+    text-decoration: none;
+    color: var(--text-color);
+    opacity: 0.8;
+    display: flex;
+    justify-content: space-between;
+    transition: opacity 0.3s, color 0.3s;
+}
+
+.categories-widget a:hover {
+    opacity: 1;
+    color: var(--secondary-color);
+}
+
+.categories-widget span {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+}
+
+.small-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+.small-link:hover {
+    text-decoration: underline;
+}
+
+/* Active Nav Link */
+nav a.active {
+    color: var(--secondary-color);
+    font-weight: 700;
+    opacity: 1;
+}
+
+/* Journal Styles */
+.journal-hero {
+    margin-bottom: 50px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 40px;
+}
+
+.journal-timeline {
+    position: relative;
+    padding-left: 20px;
+}
+
+.journal-timeline::before {
+    content: '';
+    position: absolute;
+    left: 45px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.journal-entry {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.entry-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    text-align: center;
+}
+
+.entry-date .day {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    line-height: 1;
+}
+
+.entry-date .month {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+.entry-date .year {
+    font-size: 0.8rem;
+    opacity: 0.6;
+}
+
+.entry-content {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 25px;
+    border-radius: 16px;
+    flex: 1;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+    transition: transform 0.3s;
+}
+
+.entry-content:hover {
+    transform: translateX(10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.entry-content::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    background: var(--primary-color);
+    border-radius: 6px;
+    box-shadow: 0 0 10px var(--primary-color);
+    z-index: 2;
+}
+
+.entry-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.entry-content p {
+    line-height: 1.8;
+    color: #cbd5e1;
+    /* Slate 300 */
+}
+
+@media (max-width: 768px) {
+    .journal-timeline::before {
+        display: none;
+    }
+
+    .journal-entry {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .entry-date {
+        flex-direction: row;
+        gap: 10px;
+        justify-content: flex-start;
+        align-items: baseline;
+    }
+
+    .entry-date .day {
+        font-size: 1.5rem;
+    }
+
+    .entry-content::before {
+        display: none;
+    }
+
+    .glass-container {
+        padding: 30px 20px;
+    }
+}
+
+/* Journal Form Styles */
+.new-entry-section {
+    margin-bottom: 50px;
+}
+
+.entry-form-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.entry-form-card h3 {
+    margin-bottom: 20px;
+    color: var(--secondary-color);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(15, 23, 42, 0.5);
+    /* Dark background for inputs */
+    color: var(--text-color);
+    font-family: var(--font-main);
+    font-size: 1rem;
+    transition: focus 0.3s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+button.cta-button {
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-main);
+    font-size: 1rem;
 }

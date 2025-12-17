@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Günlük | Meltem Demir</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <main class="glass-container">
+        <header>
+            <nav>
+                <div class="logo">MD</div>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="journal.html" class="active">Günlük</a></li>
+                    <li><a href="resume.html">Özgeçmiş</a></li>
+                    <li><a href="index.html#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="journal-hero">
+            <h1>Günlük</h1>
+            <p class="subtitle">Her gün yeni bir şeyler öğreniyoruz. İşte benim yolculuğumdan notlar.</p>
+        </section>
+
+        <!-- New Entry Form -->
+        <section class="new-entry-section">
+            <div class="entry-form-card">
+                <h3>Yeni Yazı Ekle</h3>
+                <form id="journal-form">
+                    <div class="form-group">
+                        <label for="entry-title">Başlık</label>
+                        <input type="text" id="entry-title" placeholder="Bugünün başlığı..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="entry-content">İçerik</label>
+                        <textarea id="entry-content" rows="4" placeholder="Neler düşünüyorsun?" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Kaydet</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="journal-timeline" id="journal-entries">
+            <!-- Entries will be loaded here via JavaScript -->
+            <!-- Example Entry (Static) - Keeping one as demo/fallback -->
+            <article class="journal-entry">
+                <div class="entry-date">
+                    <span class="day">17</span>
+                    <span class="month">Aralık</span>
+                    <span class="year">2024</span>
+                </div>
+                <div class="entry-content">
+                    <h2>Bugün Neler Öğrendim?</h2>
+                    <p>Bugün web tasarımında renk teorisi üzerine çalıştım. Göz yorgunluğunu azaltmak için "Soft Navy &
+                        Teal" paletine geçiş yaptık. Kullanıcı deneyimini (UX) iyileştirmek sadece işlevsellikle değil,
+                        estetikle de ilgili.</p>
+                </div>
+            </article>
+
+            <!-- Placeholder for more entries -->
+            <article class="journal-entry">
+                <div class="entry-date">
+                    <span class="day">15</span>
+                    <span class="month">Aralık</span>
+                    <span class="year">2024</span>
+                </div>
+                <div class="entry-content">
+                    <h2>Lojistik ve Veri</h2>
+                    <p>Lojistik dersinde verinin tedarik zincirindeki önemini tartıştık. Büyük veri (Big Data)
+                        analitiği, kargo sürelerini optimize etmek için kritik bir rol oynuyor.</p>
+                </div>
+            </article>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Meltem Demir. Tüm hakları saklıdır.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
